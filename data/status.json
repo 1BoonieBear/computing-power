@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "colab": {
+      "detail": "2026-12-22 实测 Tesla T4 15GB，CUDA 13.0",
+      "status": "snapshot"
+    },
+    "gemini": {
+      "detail": "2026-12-22 实测，gemini-3.5-flash-lite 通过，偶发 503 需重试",
+      "status": "snapshot"
+    },
+    "groq": {
+      "detail": "2026-12-22 实测 0.98s，gpt-oss-120b 通过",
+      "status": "snapshot"
+    },
+    "kaggle": {
+      "detail": "新账号等待期，额度 0/30 小时，刷新日 2026-12-26",
+      "status": "waiting"
+    },
+    "tavily": {
+      "detail": "2026-12-22 实测 0.58s，每月 1000 点，每次搜索 1 点",
+      "status": "snapshot"
+    },
+    "altare": {
+      "status": "waiting",
+      "detail": "账号 Lihui3366 已注册，4GB/125%/15GB，2026-12-22 22:52 七个地区无节点，每 30 分钟重试抢占"
+    }
+  },
+  "last_checked": "2026-12-22T23:06:00+08:00",
+  "note": "状态数字仍为 2026 年 12 月 22 日实测快照。Groq / Gemini / Tavily / Kaggle 的额度没有公开的实时查询接口，定时任务只能在配置了 API Key（GitHub Secrets）时做连通性检测；未配置时不伪造实时数据。"
+}
