@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>我的算力中心</title>
+<script id="hatch-space-target">
+  (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const root = document.documentElement;
+    const target = params.get("hatch_target");
+    if (target === "tv" || target === "charm" || target === "display_glasses") root.dataset.hatchTarget = target;
+    const widget = params.get("hatch_view") === "widget";
+    root.dataset.hatchView = widget ? "widget" : "app";
+    if (widget) {
+      root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+      root.dataset.hatchInstance = params.get("hatch_instance") || "";
+      const sizes = ["small", "medium", "large", "watch", "watch_round"];
+      root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+      const style = document.createElement("style");
+      style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+      document.head.prepend(style);
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#eef1f4; --panel:#ffffff; --panel2:#f6f8f9; --ink:#16202a; --muted:#5d6b78;
+    --line:#d9e1e7; --accent:#0e7c6b; --accent-soft:#e0f2ee; --amber:#b26a00; --amber-soft:#fdf0dc;
+    --blue:#2563a8; --blue-soft:#e3edf8; --code:#13212e; --code-ink:#cfe8dd;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141b; --panel:#16202a; --panel2:#1b2833; --ink:#e8eff4; --muted:#9db0bf;
+      --line:#2a3a47; --accent:#3ec9ae; --accent-soft:#12332d; --amber:#f0b45a; --amber-soft:#3a2c14;
+      --blue:#7db3e8; --blue-soft:#1a2f47; --code:#0a1118; --code-ink:#bfe6d8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  main{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+  button{min-height:36px;font:inherit;cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--code);color:#e8eff4;border-radius:20px;padding:26px 24px 22px}
+  .hero .date{font-size:13px;color:#9db8c6;letter-spacing:.04em}
+  .hero h1{margin:6px 0 4px;font-size:clamp(28px,5vw,40px);line-height:1.2;font-weight:700}
+  .hero p{margin:0;color:#c3d4df;max-width:640px;font-size:15px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+  .hstat b{display:block;font-size:30px;line-height:1.1;font-weight:700}
+  .hstat b small{font-size:16px;color:#9db8c6;font-weight:500}
+  .hstat span{font-size:13px;color:#b9cdd9}
+  .hstat .ok{color:#4fe0c0}.hstat .wait{color:#f5c169}
+  @media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+
+  h2{font-size:20px;margin:34px 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+
+  /* ---------- routing ---------- */
+  .routes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:860px){.routes{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.routes{grid-template-columns:1fr}}
+  .route{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .route .ask{font-size:13px;color:var(--muted)}
+  .route .to{font-size:18px;font-weight:700;margin:4px 0 2px}
+  .route .why{font-size:13.5px;color:var(--muted);margin:0}
+  .route .arrow{color:var(--accent);font-weight:700}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:14px}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#06231d}}
+
+  /* ---------- resource cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px}
+  .card[hidden]{display:none}
+  .card.wide{grid-column:1/-1}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .card h3{margin:0;font-size:19px;line-height:1.3}
+  .card .kind{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .pill{flex:none;font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .pill.ok{background:var(--accent-soft);color:var(--accent)}
+  .pill.wait{background:var(--amber-soft);color:var(--amber)}
+  .pill.info{background:var(--blue-soft);color:var(--blue)}
+  .card p.desc{margin:0;font-size:14.5px;color:var(--muted)}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+  .spec{background:var(--panel2);border-radius:12px;padding:10px 12px}
+  .spec b{display:block;font-size:17px;line-height:1.25}
+  .spec span{font-size:12px;color:var(--muted)}
+  .bar-row{font-size:13px;color:var(--muted)}
+  .bar-row .bar-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .bar{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .bar.amber i{background:var(--amber)}
+  .note{font-size:13.5px;border-top:1px dashed var(--line);padding-top:10px;color:var(--muted);margin:0}
+  .note strong{color:var(--ink)}
+  .pathrow{display:flex;align-items:center;gap:8px;background:var(--code);border-radius:10px;padding:8px 8px 8px 14px}
+  .pathrow code{flex:1;min-width:0;white-space:normal;word-break:break-all;color:var(--code-ink);font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .copy{flex:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#e8eff4;border-radius:8px;padding:5px 12px;font-size:13px;min-height:36px}
+  .copy:active{background:rgba(255,255,255,.15)}
+
+  /* ---------- timeline ---------- */
+  .timeline{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px}
+  .tl{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tl:last-child{border-bottom:none}
+  .tl time{flex:none;width:52px;font-size:13.5px;color:var(--muted);padding-top:2px}
+  .tl .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--accent);margin-top:6px}
+  .tl .dot.amber{background:var(--amber)}
+  .tl div{min-width:0}
+  .tl b{font-size:15px}
+  .tl p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+
+  .foot{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}
+  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){.toast{transition:none}}
+
+  /* ---------- widget ---------- */
+  .widget{display:none}
+  html[data-hatch-view="widget"] main{display:none}
+  html[data-hatch-view="widget"] body{background:transparent;padding:0}
+  html[data-hatch-view="widget"] .widget{
+    display:flex;flex-direction:column;justify-content:center;height:100vh;height:100dvh;
+    padding:16px 24px 12px;color:var(--ink);
+  }
+  .w-tag{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .w-big{font-size:30px;line-height:34px;font-weight:500;margin:2px 0}
+  .w-big small{font-size:18px;color:var(--muted)}
+  .w-line{font-size:14px;line-height:20px;color:var(--muted)}
+  .w-rows{display:none;margin-top:10px}
+  .w-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:20px;padding:5px 0;border-top:1px solid var(--line)}
+  .w-row .st-ok{color:var(--accent);font-weight:600}
+  .w-row .st-wait{color:var(--amber);font-weight:600}
+  html[data-hatch-size="large"] .w-rows{display:block}
+  html[data-hatch-size="medium"] .widget{
+    display:grid;grid-template-columns:118px 1fr;column-gap:20px;align-content:center;
+    padding:16px 24px 12px;
+  }
+  html[data-hatch-size="medium"] .w-tag{grid-column:1;grid-row:1}
+  html[data-hatch-size="medium"] .w-big{grid-column:1;grid-row:2;font-size:26px;line-height:30px}
+  html[data-hatch-size="medium"] .w-big small{font-size:14px}
+  html[data-hatch-size="medium"] .w-line{grid-column:1;grid-row:3;font-size:12.5px;line-height:17px}
+  html[data-hatch-size="medium"] .w-rows{display:block;grid-column:2;grid-row:1/span 3;margin-top:0;align-self:center}
+  html[data-hatch-size="medium"] .w-row{font-size:13px;line-height:17px;padding:3.5px 0}
+  html[data-hatch-size="medium"] .w-row:first-child{border-top:none}
+  html[data-hatch-size="large"] .w-big{font-size:48px;line-height:52px}
+  html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{color:#e8eff4;text-align:center;align-items:center}
+  html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-line{color:#9db0bf}
+  html[data-hatch-size="watch_round"] .widget{padding:24px 34px}
+</style>
+</head>
+<body>
+
+<section class="widget" aria-label="算力中心概览">
+  <div class="w-tag">我的算力中心</div>
+  <div class="w-big">4<small> / 5 路已接通</small></div>
+  <div class="w-line">Groq 最快 · Colab T4 已验卡 · Kaggle 等待中</div>
+  <div class="w-rows">
+    <div class="w-row"><span>Groq 模型</span><span class="st-ok">可用 · 0.98s</span></div>
+    <div class="w-row"><span>Gemini 模型</span><span class="st-ok">可用 · 较慢</span></div>
+    <div class="w-row"><span>Tavily 搜索</span><span class="st-ok">1000 次/月</span></div>
+    <div class="w-row"><span>Colab GPU</span><span class="st-ok">Tesla T4 · 15GB</span></div>
+    <div class="w-row"><span>Kaggle GPU</span><span class="st-wait">账号等待期</span></div>
+  </div>
+</section>
+
+<main>
+  <header class="hero">
+    <div class="date">2026 年 12 月 22 日 · 当天逐项实测</div>
+    <h1>我的算力中心</h1>
+    <p>不用买服务器，也不用绑卡。这一天里接通的免费模型、搜索和 GPU，都汇总在这里——哪路快、哪路稳、额度还剩多少，一眼看清。</p>
+    <div class="hero-stats">
+      <div class="hstat"><b><span class="ok">4</span><small> / 5</small></b><span>路算力已接通可用</span></div>
+      <div class="hstat"><b>0.98<small>s</small></b><span>最快模型响应 · Groq 实测</span></div>
+      <div class="hstat"><b>15<small>GB</small></b><span>已验显卡存 · Tesla T4</span></div>
+      <div class="hstat"><b class="wait">1</b><span>路等待中 · Kaggle 新账号</span></div>
+    </div>
+  </header>
+
+  <h2>有事该找哪一路</h2>
+  <p class="sub">不用记参数，按事情分工就行；直接在 Muse 里说，它会自己选路。</p>
+  <div class="routes">
+    <div class="route"><div class="ask">要快、要便宜地问答</div><div class="to"><span class="arrow">→</span> Groq</div><p class="why">实测不到 1 秒出答案，是目前最快的一路。</p></div>
+    <div class="route"><div class="ask">复杂问题、想多想一层</div><div class="to"><span class="arrow">→</span> Gemini</div><p class="why">Google 的模型，答得稳；代价是慢，偶尔要重试。</p></div>
+    <div class="route"><div class="ask">查最新消息、做调研</div><div class="to"><span class="arrow">→</span> Tavily</div><p class="why">专为 AI 准备的搜索，一次基础搜索只花 1 点额度。</p></div>
+    <div class="route"><div class="ask">跑训练、跑 GPU 计算</div><div class="to"><span class="arrow">→</span> Colab</div><p class="why">已经拿到 Tesla T4；Kaggle 那边等账号过等待期再启用。</p></div>
+  </div>
+
+  <h2>五路算力明细</h2>
+  <p class="sub">状态与数字来自 12 月 22 日的实际连接测试，不是宣传页参数。</p>
+  <div class="filters" role="group" aria-label="按类型筛选">
+    <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+    <button class="chip" data-filter="model" aria-pressed="false">大模型</button>
+    <button class="chip" data-filter="search" aria-pressed="false">搜索</button>
+    <button class="chip" data-filter="gpu" aria-pressed="false">GPU</button>
+  </div>
+
+  <div class="grid" id="cards">
+    <article class="card" data-kind="model">
+      <div class="card-head">
+        <div><h3>Groq</h3><div class="kind">大模型 · 免费 API</div></div>
+        <span class="pill ok">已接通</span>
+      </div>
+      <p class="desc">速度担当。当天连通后立刻做了测试调用，同一道推理题答对且几乎秒回。</p>
+      <div class="specs">
+        <div class="spec"><b class="mono">0.98s</b><span>推理题实测耗时</span></div>
+        <div class="spec"><b class="mono">&lt;1s</b><span>首次连通测试</span></div>
+        <div class="spec"><b>答对</b><span>与 Gemini 同题对比</span></div>
+      </div>
+      <p class="note"><strong>定位：</strong>默认的快问快答通道。免费链路里排在 Gemini 之后做兜底，但实际速度反而最快。</p>
+    </article>
+
+    <article class="card" data-kind="model">
+      <div class="card-head">
+        <div><h3>Gemini</h3><div class="kind">大模型 · Google 免费 API</div></div>
+        <span class="pill ok">已接通</span>
+      </div>
+      <p class="desc">复杂问题交给它。默认模型已切到更稳的 gemini-3.5-flash-lite。</p>
+      <div class="specs">
+        <div class="spec"><b class="mono">10.2s</b><span>推理题重试后耗时</span></div>
+        <div class="spec"><b>答对</b><span>与 Groq 同题对比</span></div>
+        <div class="spec"><b class="mono">503</b><span>免费档偶发报错</span></div>
+      </div>
+      <p class="note"><strong>注意：</strong>gemini-3.8-flash 当天两次返回 503，所以默认不用它。遇到 503 重试一次通常就好。</p>
+    </article>
+
+    <article class="card" data-kind="search">
+      <div class="card-head">
+        <div><h3>Tavily</h3><div class="kind">联网搜索 · 免费 Researcher 档</div></div>
+        <span class="pill ok">已接通</span>
+      </div>
+      <p class="desc">给 AI 用的搜索引擎，查实时信息和做调研时走它，返回带排序的结果。</p>
+      <div class="specs">
+        <div class="spec"><b class="mono">1000</b><span>点额度 / 月</span></div>
+        <div class="spec"><b class="mono">1 点</b><span>每次基础搜索</span></div>
+        <div class="spec"><b class="mono">0.58s</b><span>测试搜索响应</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>本月额度</span><span class="mono">约可搜 1000 次</span></div>
+        <div class="bar"><i style="width:100%"></i></div>
+      </div>
+      <p class="note"><strong>省额度习惯：</strong>优先用基础深度搜索，够用又便宜。</p>
+    </article>
+
+    <article class="card" data-kind="gpu">
+      <div class="card-head">
+        <div><h3>Google Colab</h3><div class="kind">免费 GPU · 已验卡</div></div>
+        <span class="pill ok">已拿到卡</span>
+      </div>
+      <p class="desc">12 月 22 日 19:07 截图确认：运行时成功分到 Tesla T4，nvidia-smi 正常识别。</p>
+      <div class="specs">
+        <div class="spec"><b>Tesla T4</b><span>显卡型号</span></div>
+        <div class="spec"><b class="mono">15360 MiB</b><span>显存</span></div>
+        <div class="spec"><b class="mono">CUDA 13.0</b><span>驱动 580.82.07</span></div>
+        <div class="spec"><b class="mono">70W</b><span>功耗上限</span></div>
+      </div>
+      <p class="note"><strong>使用须知：</strong>免费档不保证每次都分到 GPU；单次会话最长约 12 小时，闲置约 90 分钟会自动断开，跑完记得下载结果。第一次跑只分到 CPU，把运行时切成 GPU 后就好了。</p>
+      <div class="pathrow"><code>~/workspace/colab/gpu-test.ipynb</code><button class="copy" data-copy="~/workspace/colab/gpu-test.ipynb">复制路径</button></div>
+    </article>
+
+    <article class="card wide" data-kind="gpu">
+      <div class="card-head">
+        <div><h3>Kaggle</h3><div class="kind">免费 GPU · 账号 Qulihui · 模板已备好（T4 ×2）</div></div>
+        <span class="pill wait">等待期</span>
+      </div>
+      <p class="desc">额度一分没动，任务模板也写好了，但新账号被 Kaggle 拦下：“账号太新，还不能跑 notebook”。官方没公布要等多久——验证手机号后过几天重试即可，不要另开账号。</p>
+      <div class="specs">
+        <div class="spec"><b class="mono">0 / 30h</b><span>本周 GPU 额度已用</span></div>
+        <div class="spec"><b>12 月 26 日</b><span>额度刷新</span></div>
+        <div class="spec"><b class="mono">T4 ×2</b><span>模板配置的显卡</span></div>
+        <div class="spec"><b class="mono">12h</b><span>单次会话上限</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>GPU 额度使用</span><span class="mono">0%</span></div>
+        <div class="bar amber"><i style="width:0%"></i></div>
+      </div>
+      <p class="note"><strong>定位：</strong>适合一次性 GPU 任务，不适合长期挂服务器。等待期间先用 Colab 顶上。</p>
+      <div class="pathrow"><code>~/workspace/kaggle/gpu-task/</code><button class="copy" data-copy="~/workspace/kaggle/gpu-task/">复制路径</button></div>
+    </article>
+
+    <article class="card wide" data-kind="model">
+      <div class="card-head">
+        <div><h3>调度层：一条命令自动选路</h3><div class="kind">已装好的脚本 · 不用手动切换</div></div>
+        <span class="pill info">已就绪</span>
+      </div>
+      <p class="desc">免费模型链已经串好：先问 Gemini，不行自动落到 Groq。Antigravity CLI（agy）和 Gemini CLI 也已装进云端机器，只差一次 Google 登录授权，登录后复杂问题还能再多一条路。</p>
+      <div class="specs">
+        <div class="spec"><b>Gemini → Groq</b><span>自动兜底顺序</span></div>
+        <div class="spec"><b class="mono">agy 1.6.1</b><span>待登录授权</span></div>
+        <div class="spec"><b class="mono">gemini 0.74.1</b><span>待登录授权</span></div>
+      </div>
+      <div class="pathrow"><code>~/workspace/tools/ask-free.sh</code><button class="copy" data-copy="~/workspace/tools/ask-free.sh">复制路径</button></div>
+    </article>
+  </div>
+
+  <h2>12 月 22 日开通记录</h2>
+  <p class="sub">这一天从零搭起来的全过程。</p>
+  <div class="timeline">
+    <div class="tl"><time>白天</time><span class="dot"></span><div><b>Groq 接通</b><p>测试调用不到 1 秒返回，免费模型第一路点亮。</p></div></div>
+    <div class="tl"><time>白天</time><span class="dot"></span><div><b>Gemini 接通</b><p>默认模型定为 gemini-3.5-flash-lite；同题对比 Groq 0.98 秒、Gemini 重试后 10.2 秒，双双答对。</p></div></div>
+    <div class="tl"><time>白天</time><span class="dot"></span><div><b>Tavily 搜索接通</b><p>免费档每月 1000 点，测试搜索 0.58 秒返回 3 条排序结果。</p></div></div>
+    <div class="tl"><time>18:44</time><span class="dot amber"></span><div><b>Kaggle 首次提交被拒</b><p>提示账号太新。额度 0/30 小时未动，12 月 26 日刷新，等等待期过去再试。</p></div></div>
+    <div class="tl"><time>19:05</time><span class="dot amber"></span><div><b>Colab 第一次只分到 CPU</b><p>nvidia-smi 找不到显卡。把运行时类型切成 GPU 后重跑。</p></div></div>
+    <div class="tl"><time>19:07</time><span class="dot"></span><div><b>Colab 拿到 Tesla T4</b><p>15GB 显存、CUDA 13.0，截图确认。免费 GPU 这条路正式通了。</p></div></div>
+  </div>
+
+  <p class="foot">数据为 2026 年 12 月 22 日实测快照；额度与状态之后会有变化，需要时让 Muse 重新查一遍即可。</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll(".chip");
+    var cards = document.querySelectorAll("#cards .card");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", "true");
+        var f = chip.getAttribute("data-filter");
+        cards.forEach(function (card) {
+          card.hidden = !(f === "all" || card.getAttribute("data-kind") === f);
+        });
+      });
+    });
+
+    var toast = document.getElementById("toast");
+    var timer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+    }
+    document.querySelectorAll(".copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast("已复制：" + text); },
+            function () { showToast(text); }
+          );
+        } else {
+          showToast(text);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
