@@ -306,14 +306,25 @@
   html[data-hatch-size="medium"] .w-rows{display:block;grid-column:2;grid-row:1/span 4;margin-top:0;align-self:center}
   html[data-hatch-size="medium"] .w-row{font-size:12.5px;line-height:16px;padding:2px 0}
   html[data-hatch-size="medium"] .w-row .st-ok,html[data-hatch-size="medium"] .w-row .st-wait{font-size:11.5px;line-height:15px;padding:2.5px 8px}
-  /* large: full summary + rows with breathing room */
-  html[data-hatch-size="large"] .widget{justify-content:flex-start;padding:20px 24px 16px}
-  html[data-hatch-size="large"] .w-big{font-size:48px;line-height:52px;margin-top:8px}
+  /* large: full summary + rows share whatever height is left, so a
+     slightly shorter/narrower box (or the summary line wrapping)
+     shrinks the rows instead of pushing the last one out */
+  html[data-hatch-size="large"] .widget{justify-content:flex-start;padding:16px 24px 14px;overflow:hidden}
+  html[data-hatch-size="large"] .w-tag,
+  html[data-hatch-size="large"] .w-big,
+  html[data-hatch-size="large"] .w-line,
+  html[data-hatch-size="large"] .w-progress{flex:none}
+  html[data-hatch-size="large"] .w-big{font-size:48px;line-height:52px;margin:6px 0 0}
   html[data-hatch-size="large"] .w-big small{font-size:20px}
   html[data-hatch-size="large"] .w-line{font-size:14px;line-height:20px}
-  html[data-hatch-size="large"] .w-progress{margin-top:12px}
-  html[data-hatch-size="large"] .w-rows{display:block;margin-top:10px}
-  html[data-hatch-size="large"] .w-row{padding:5px 0}
+  html[data-hatch-size="large"] .w-progress{margin-top:10px}
+  html[data-hatch-size="large"] .w-rows{
+    display:flex;flex-direction:column;flex:1 1 auto;min-height:0;margin-top:8px;
+  }
+  html[data-hatch-size="large"] .w-row{flex:1 1 0;min-height:0;padding:2px 0}
+  html[data-hatch-size="large"] .w-row .w-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  html[data-hatch-size="large"] .w-row .st-ok,
+  html[data-hatch-size="large"] .w-row .st-wait{flex:none}
   /* watch: keep the dark face, same clean layout */
   html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
     --w-ink:#eef4f8; --w-muted:#9db0bf; --w-line:rgba(255,255,255,.14);
@@ -551,21 +562,23 @@
     <article class="card wide svc-kaggle" data-kind="gpu">
       <div class="card-head">
         <span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span>
-        <div class="titles"><h3>Kaggle</h3><div class="kind">免费 GPU · 账号 Qulihui · 模板已备好（T4 ×2）</div></div>
-        <span class="pill wait"><i></i>等待期</span>
+        <div class="titles"><h3>Kaggle</h3><div class="kind">免费 GPU · 账号 Qulihui · 第 3 版已推送（配置 T4 ×2）</div></div>
+        <span class="pill wait"><i></i>等手机验证</span>
       </div>
-      <p class="desc">额度一分没动，任务模板也写好了，但新账号被 Kaggle 拦下：“账号太新，还不能跑 notebook”。官方没公布要等多久——验证手机号后过几天重试即可，不要另开账号。</p>
+      <p class="desc">2026 年 12 月 23 日 10:02 第 3 版推送成功，状态 complete，“账号太新”的拒绝已经消失；但连续第三次跑在 CPU 上，没拿到 T4。最可能的原因仍是手机验证未完成——去 kaggle.com/settings 确认手机验证，验证好后再重推。不要另开账号。</p>
       <div class="specs">
-        <div class="spec"><b class="mono">0 / 30h</b><span>本周 GPU 额度已用</span></div>
+        <div class="spec"><b class="mono">complete</b><span>第 3 版状态 · 12 月 23 日 10:02</span></div>
+        <div class="spec"><b class="mono">torch 2.11.0+cpu</b><span>实际运行环境 · CPU</span></div>
+        <div class="spec"><b>cuda 不可用</b><span>0 个设备 · 没拿到 T4</span></div>
+        <div class="spec"><b class="mono">0 / 30h</b><span>GPU 额度已用</span></div>
         <div class="spec"><b>12 月 26 日</b><span>额度刷新</span></div>
         <div class="spec"><b class="mono">T4 ×2</b><span>模板配置的显卡</span></div>
-        <div class="spec"><b class="mono">12h</b><span>单次会话上限</span></div>
       </div>
       <div class="bar-row">
         <div class="bar-label"><span>GPU 额度使用</span><span class="mono">0%</span></div>
         <div class="bar"><i style="width:0%"></i></div>
       </div>
-      <p class="note"><strong>定位：</strong>适合一次性 GPU 任务，不适合长期挂服务器。等待期间先用 Colab 顶上。</p>
+      <p class="note"><strong>下一步：</strong>在 kaggle.com/settings 确认手机验证，验证完成后再重推；不要另开账号。适合一次性 GPU 任务，不适合长期挂服务器，等待期间先用 Colab 顶上。</p>
       <div class="pathrow"><code>~/workspace/kaggle/gpu-task/</code><button class="copy" data-copy="~/workspace/kaggle/gpu-task/"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制路径</button></div>
     </article>
 
@@ -582,8 +595,8 @@
         <div class="spec"><b class="mono">10GB</b><span>磁盘</span></div>
         <div class="spec"><b class="mono">1 应用 · 1 端口</b><span>免费名额</span></div>
       </div>
-      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 23 日 09:06（CST）</strong></span><span><strong>已重试：21 次</strong></span></div></div>
-      <p class="note"><strong>现状：</strong>用户今早亲自在浏览器填了密码并试过，新加坡仍无节点，阿姆斯特丹 nl-ams05 两次点创建都报面板错误“无法确认应用是否已创建”，去应用列表核实均未创建；Discord 已关联（150 bolts 奖励）；云端浏览器的密码自动填充仍时好时坏，表单重置后密码框又会变空；仍每 30 分钟自动重试，抢到后更新状态与 SSH 地址。</p>
+      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 23 日 11:05（CST）</strong></span><span><strong>已重试：25 次</strong></span></div></div>
+      <p class="note"><strong>现状：</strong>用户今早亲自在浏览器填了密码并试过，新加坡仍无节点，阿姆斯特丹 nl-ams05 两次点创建都报面板错误“无法确认应用是否已创建”，去应用列表核实均未创建；Discord 已关联（150 bolts 奖励）；云端浏览器的密码自动填充仍时好时坏，表单重置后密码框又会变空；仍每 30 分钟自动重试，抢到后更新状态与 SSH 地址。本次重试仍被创建页 Step 1 的 root 密码自动填充失败挡住（Password 与 Confirm 字段为空，Continue 禁用），未尝试任何地区。</p>
       <div class="pathrow"><code>console.altare.gg/apps/new</code><button class="copy" data-copy="console.altare.gg/apps/new"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制地址</button></div>
     </article>
 
@@ -639,7 +652,7 @@
   <div class="dash-grid">
     <article class="dcard">
       <div class="dcard-head"><h4>Altare 抢服务器</h4><span class="pill wait"><i></i>抢占中</span></div>
-      <p>最后检查 2026 年 12 月 23 日 09:06（CST），已重试 21 次，仍未抢到可用节点。</p>
+      <p>最后检查 2026 年 12 月 23 日 11:05（CST），已重试 25 次，仍未抢到可用节点。</p>
       <p class="next"><strong>下一步：</strong>仍需你在浏览器填 root 密码，之后继续按地区重试。</p>
     </article>
     <article class="dcard">
