@@ -257,74 +257,94 @@
     .dot-live,.pill.ok i{animation:none}
   }
 
-  /* ---------- widget: light & simple ---------- */
+  /* ---------- widget: light & simple, fluid at any box size ----------
+     The widget fills its box, so every size below is derived from the
+     box itself (vw/vh + clamp) instead of fixed pixels: dragging the
+     desktop widget bigger or smaller scales type, gaps and row heights
+     together. Status rows flex-share whatever height is left, long text
+     ellipsizes instead of pushing the layout, and in very short/narrow
+     boxes the least important rows/lines collapse away. */
   .widget{display:none}
   html[data-hatch-view="widget"] main{display:none}
-  html[data-hatch-view="widget"] body{background:transparent;padding:0}
+  html[data-hatch-view="widget"] body{background:transparent;padding:0;overflow:hidden}
   html[data-hatch-view="widget"] .widget{
     --w-ink:#17242f; --w-muted:#687a89; --w-line:rgba(23,42,58,.09);
     --w-teal:#0b7a64; --w-teal-soft:#e0f1ea; --w-amber:#9a5b00; --w-amber-soft:#fbeed3;
-    display:flex;flex-direction:column;justify-content:center;height:100vh;height:100dvh;
-    padding:18px 24px 16px;color:var(--w-ink);
+    display:flex;flex-direction:column;justify-content:center;
+    width:100%;height:100vh;height:100dvh;overflow:hidden;
+    gap:clamp(2px,1.4vh,8px);
+    padding:clamp(10px,10vh,18px) clamp(14px,14vw,24px);
+    color:var(--w-ink);
     background:linear-gradient(160deg,#fbfcfd 0%,#f2f6f8 58%,#eaf2f3 100%);
   }
-  .w-tag{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:600;color:var(--w-ink)}
-  .w-ic{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:8px;background:var(--w-teal-soft);color:var(--w-teal)}
-  .w-ic svg{width:14px;height:14px}
-  .w-badge{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--w-teal);background:var(--w-teal-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .widget>*{min-width:0}
+  .w-tag{display:flex;align-items:center;gap:clamp(5px,2.5vw,8px);flex:none;
+    font-size:clamp(11px,calc(min(100vw,100vh)*.077),16px);line-height:1.35;font-weight:600;color:var(--w-ink)}
+  .w-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .w-ic{display:grid;place-items:center;flex:none;border-radius:30%;
+    width:clamp(18px,calc(min(100vw,100vh)*.143),28px);height:clamp(18px,calc(min(100vw,100vh)*.143),28px);
+    background:var(--w-teal-soft);color:var(--w-teal)}
+  .w-ic svg{width:58%;height:58%}
+  .w-badge{margin-left:auto;display:inline-flex;align-items:center;gap:5px;flex:none;max-width:42%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:clamp(11px,calc(min(100vw,100vh)*.034),12px);line-height:1.4;font-weight:600;
+    color:var(--w-teal);background:var(--w-teal-soft);border-radius:999px;
+    padding:clamp(2px,.8vh,4px) clamp(7px,2.5vw,10px)}
   .w-badge i{width:6px;height:6px;border-radius:50%;background:var(--w-teal);flex:none}
-  .w-big{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.01em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
-  .w-big small{font-size:16px;font-weight:500;color:var(--w-muted)}
-  .w-line{font-size:13.5px;line-height:19px;color:var(--w-muted)}
-  .w-progress{flex:none;height:6px;border-radius:99px;background:rgba(23,42,58,.09);overflow:hidden;margin-top:12px}
+  .w-big{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.12;
+    font-size:clamp(22px,calc(min(100vw,100vh)*.185),52px)}
+  .w-big small{font-size:.5em;font-weight:500;color:var(--w-muted)}
+  .w-line{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--w-muted);line-height:1.4;
+    font-size:clamp(11px,calc(min(100vw,100vh)*.078),15px)}
+  .w-progress{flex:none;border-radius:99px;background:rgba(23,42,58,.09);overflow:hidden;
+    height:clamp(4px,calc(min(100vw,100vh)*.036),7px);margin-top:clamp(2px,1.6vh,8px)}
   .w-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0b7a64,#2bb394)}
-  .w-rows{display:none;margin-top:14px}
-  .w-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:20px;padding:7px 0;border-top:1px solid var(--w-line)}
+  .w-rows{display:none;min-height:0;min-width:0}
+  .w-row{display:flex;align-items:center;justify-content:space-between;
+    gap:clamp(6px,3vw,14px);min-height:0;overflow:hidden;
+    border-top:1px solid var(--w-line);line-height:1.35;
+    font-size:clamp(11px,calc(min(100vw,100vh)*.083),15px)}
   .w-row:first-child{border-top:none}
-  .w-row .w-name{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
-  .w-row .w-name i{width:8px;height:8px;border-radius:50%;background:var(--svc,#0b7a64);flex:none}
-  .w-row .st-ok,.w-row .st-wait{font-size:12px;line-height:16px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .w-row .w-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+  .w-row .w-name i{display:inline-block;vertical-align:middle;width:.57em;height:.57em;border-radius:50%;
+    background:var(--svc,#0b7a64);margin-right:.57em}
+  .w-row .st-ok,.w-row .st-wait{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:max(11px,.86em);line-height:1.35;font-weight:600;border-radius:999px;font-variant-numeric:tabular-nums;
+    padding:clamp(1.5px,.7vh,3.5px) clamp(6px,2.2vw,10px)}
   .w-row .st-ok{color:var(--w-teal);background:var(--w-teal-soft)}
   .w-row .st-wait{color:var(--w-amber);background:var(--w-amber-soft)}
   /* small: one number, one line, progress */
   html[data-hatch-size="small"] .w-badge{display:none}
-  html[data-hatch-size="small"] .w-big{margin-top:8px}
-  html[data-hatch-size="small"] .w-line{font-size:13px;line-height:18px}
-  html[data-hatch-size="small"] .w-line .w-extra{display:none}
-  /* medium: summary left, six rows right */
+  html[data-hatch-size="small"] .w-line .w-mid,html[data-hatch-size="small"] .w-line .w-extra{display:none}
+  /* medium: summary left, status rows right sharing the full height */
   html[data-hatch-size="medium"] .widget{
-    display:grid;grid-template-columns:116px 1fr;column-gap:22px;row-gap:2px;align-content:center;
-    padding:14px 24px 12px;
+    display:grid;column-gap:clamp(12px,6vw,24px);row-gap:clamp(1px,1vh,5px);
+    grid-template-columns:minmax(0,34%) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);
+    padding:clamp(8px,8vh,14px) clamp(14px,7vw,24px);
   }
-  html[data-hatch-size="medium"] .w-tag{grid-column:1;grid-row:1}
+  html[data-hatch-size="medium"] .w-tag{grid-column:1;grid-row:2;font-size:clamp(11px,7vh,12.5px)}
+  html[data-hatch-size="medium"] .w-ic{width:clamp(18px,13vh,24px);height:clamp(18px,13vh,24px)}
   html[data-hatch-size="medium"] .w-badge{display:none}
-  html[data-hatch-size="medium"] .w-big{grid-column:1;grid-row:2;font-size:30px;line-height:34px;margin:4px 0 0}
-  html[data-hatch-size="medium"] .w-big small{font-size:14px}
-  html[data-hatch-size="medium"] .w-line{grid-column:1;grid-row:3;font-size:12.5px;line-height:17px}
-  html[data-hatch-size="medium"] .w-line .w-extra{display:none}
-  html[data-hatch-size="medium"] .w-progress{grid-column:1;grid-row:4;margin-top:9px}
-  html[data-hatch-size="medium"] .w-rows{display:block;grid-column:2;grid-row:1/span 4;margin-top:0;align-self:center}
-  html[data-hatch-size="medium"] .w-row{font-size:12.5px;line-height:16px;padding:2px 0}
-  html[data-hatch-size="medium"] .w-row .st-ok,html[data-hatch-size="medium"] .w-row .st-wait{font-size:11.5px;line-height:15px;padding:2.5px 8px}
-  /* large: full summary + rows share whatever height is left, so a
-     slightly shorter/narrower box (or the summary line wrapping)
-     shrinks the rows instead of pushing the last one out */
-  html[data-hatch-size="large"] .widget{justify-content:flex-start;padding:16px 24px 14px;overflow:hidden}
-  html[data-hatch-size="large"] .w-tag,
-  html[data-hatch-size="large"] .w-big,
-  html[data-hatch-size="large"] .w-line,
-  html[data-hatch-size="large"] .w-progress{flex:none}
-  html[data-hatch-size="large"] .w-big{font-size:48px;line-height:52px;margin:6px 0 0}
-  html[data-hatch-size="large"] .w-big small{font-size:20px}
-  html[data-hatch-size="large"] .w-line{font-size:14px;line-height:20px}
-  html[data-hatch-size="large"] .w-progress{margin-top:10px}
-  html[data-hatch-size="large"] .w-rows{
-    display:flex;flex-direction:column;flex:1 1 auto;min-height:0;margin-top:8px;
-  }
-  html[data-hatch-size="large"] .w-row{flex:1 1 0;min-height:0;padding:2px 0}
-  html[data-hatch-size="large"] .w-row .w-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
-  html[data-hatch-size="large"] .w-row .st-ok,
-  html[data-hatch-size="large"] .w-row .st-wait{flex:none}
+  html[data-hatch-size="medium"] .w-big{grid-column:1;grid-row:3;
+    font-size:clamp(20px,min(18vh,11vw),46px)}
+  html[data-hatch-size="medium"] .w-line{grid-column:1;grid-row:4;
+    font-size:clamp(11px,7.4vh,13.5px)}
+  html[data-hatch-size="medium"] .w-line .w-mid,html[data-hatch-size="medium"] .w-line .w-extra{display:none}
+  html[data-hatch-size="medium"] .w-progress{grid-column:1;grid-row:5}
+  html[data-hatch-size="medium"] .w-rows{display:flex;flex-direction:column;
+    grid-column:2;grid-row:1/-1;align-self:stretch}
+  html[data-hatch-size="medium"] .w-row{flex:1 1 0;font-size:clamp(11px,7.4vh,14.5px)}
+  /* large: full summary on top, rows share whatever height is left */
+  html[data-hatch-size="large"] .widget{justify-content:flex-start;
+    padding:clamp(10px,4.5vh,16px) clamp(14px,7vw,24px)}
+  html[data-hatch-size="large"] .w-big{font-size:clamp(26px,calc(min(100vw,100vh)*.133),72px)}
+  html[data-hatch-size="large"] .w-line{font-size:clamp(11.5px,3.9vh,15.5px)}
+  html[data-hatch-size="large"] .w-rows{display:flex;flex-direction:column;flex:1 1 auto;
+    margin-top:clamp(2px,1.6vh,8px)}
+  html[data-hatch-size="large"] .w-row{flex:1 1 0;font-size:clamp(11px,3.9vh,16.5px)}
   /* watch: keep the dark face, same clean layout */
   html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
     --w-ink:#eef4f8; --w-muted:#9db0bf; --w-line:rgba(255,255,255,.14);
@@ -333,12 +353,37 @@
   }
   html[data-hatch-size="watch"] .w-ic,html[data-hatch-size="watch"] .w-badge,
   html[data-hatch-size="watch_round"] .w-ic,html[data-hatch-size="watch_round"] .w-badge{display:none}
-  html[data-hatch-size="watch"] .w-tag,html[data-hatch-size="watch_round"] .w-tag{color:var(--w-muted);font-size:12px}
-  html[data-hatch-size="watch"] .w-big,html[data-hatch-size="watch_round"] .w-big{font-size:28px;line-height:32px;margin-top:6px}
-  html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-line{font-size:13px;line-height:17px}
+  html[data-hatch-size="watch"] .w-tag,html[data-hatch-size="watch_round"] .w-tag{color:var(--w-muted)}
+  html[data-hatch-size="watch"] .w-big,html[data-hatch-size="watch_round"] .w-big{
+    font-size:clamp(20px,calc(min(100vw,100vh)*.167),44px)}
   html[data-hatch-size="watch"] .w-line .w-extra,html[data-hatch-size="watch_round"] .w-line .w-extra{display:none}
-  html[data-hatch-size="watch"] .w-progress,html[data-hatch-size="watch_round"] .w-progress{width:96px;margin-top:10px;background:rgba(255,255,255,.16)}
-  html[data-hatch-size="watch_round"] .widget{padding:20px 34px}
+  html[data-hatch-size="watch"] .w-progress,html[data-hatch-size="watch_round"] .w-progress{
+    width:min(96px,62%);background:rgba(255,255,255,.16)}
+  html[data-hatch-size="watch_round"] .widget{padding:clamp(14px,12vh,22px) clamp(20px,20vw,36px)}
+  /* squeezed boxes: collapse the least important pieces first */
+  @media (max-width:260px){
+    html[data-hatch-size="medium"] .widget{grid-template-columns:minmax(0,1fr);
+      grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr)}
+    html[data-hatch-size="medium"] .w-rows{display:none}
+  }
+  @media (max-height:135px){
+    html[data-hatch-size="medium"] .w-row:nth-child(n+5){display:none}
+    html[data-hatch-size="medium"] .w-line,html[data-hatch-size="medium"] .w-progress{display:none}
+  }
+  @media (max-height:280px){
+    html[data-hatch-size="large"] .w-line{display:none}
+  }
+  @media (max-height:240px){
+    html[data-hatch-size="large"] .w-row:nth-child(n+5){display:none}
+  }
+  @media (max-height:175px){
+    html[data-hatch-size="large"] .widget{justify-content:center}
+    html[data-hatch-size="large"] .w-rows{display:none}
+  }
+  @media (max-height:125px){
+    html[data-hatch-size="small"] .w-line,html[data-hatch-size="watch"] .w-line,
+    html[data-hatch-size="watch_round"] .w-line{display:none}
+  }
 </style>
 </head>
 <body>
@@ -372,9 +417,9 @@
 </svg>
 
 <section class="widget" aria-label="算力中心概览">
-  <div class="w-tag"><span class="w-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>我的算力中心<span class="w-badge"><i></i>运行中</span></div>
+  <div class="w-tag"><span class="w-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="w-title">我的算力中心</span><span class="w-badge"><i></i>运行中</span></div>
   <div class="w-big">5<small> / 6 路已接通</small></div>
-  <div class="w-line">Groq 最快 · Workers AI 已接通<span class="w-extra"> · Kaggle 等待中</span></div>
+  <div class="w-line">Groq 最快<span class="w-mid"> · Workers AI 已接通</span><span class="w-extra"> · Kaggle 等待中</span></div>
   <div class="w-progress" role="presentation"><i style="width:83%"></i></div>
   <div class="w-rows">
     <div class="w-row svc-groq"><span class="w-name"><i></i>Groq 模型</span><span class="st-ok">可用 · 0.98s</span></div>
