@@ -419,16 +419,16 @@
 
 <section class="widget" aria-label="算力中心概览">
   <div class="w-tag"><span class="w-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="w-title">我的算力中心</span><span class="w-badge"><i></i>运行中</span></div>
-  <div class="w-big">7<small> / 8 路已接通</small></div>
-  <div class="w-line">Groq 最快<span class="w-mid"> · Workers AI 已接通</span><span class="w-extra"> · Kaggle 等待中</span></div>
-  <div class="w-progress" role="presentation"><i style="width:88%"></i></div>
+  <div class="w-big">8<small> / 8 路已接通</small></div>
+  <div class="w-line">Groq 最快<span class="w-mid"> · Workers AI 已接通</span><span class="w-extra"> · Kaggle T4 ×2</span></div>
+  <div class="w-progress" role="presentation"><i style="width:100%"></i></div>
   <div class="w-rows">
     <div class="w-row svc-groq"><span class="w-name"><i></i>Groq 模型</span><span class="st-ok">可用 · 0.98s</span></div>
     <div class="w-row svc-gemini"><span class="w-name"><i></i>Gemini 模型</span><span class="st-ok">可用 · 较慢</span></div>
     <div class="w-row svc-workers"><span class="w-name"><i></i>Workers AI</span><span class="st-ok">可用 · &lt;1s</span></div>
     <div class="w-row svc-tavily"><span class="w-name"><i></i>Tavily 搜索</span><span class="st-ok">1000 次/月</span></div>
     <div class="w-row svc-colab"><span class="w-name"><i></i>Colab GPU</span><span class="st-ok">Tesla T4 · 15GB</span></div>
-    <div class="w-row svc-kaggle"><span class="w-name"><i></i>Kaggle GPU</span><span class="st-wait">账号等待期</span></div>
+    <div class="w-row svc-kaggle"><span class="w-name"><i></i>Kaggle GPU</span><span class="st-ok">Tesla T4 ×2</span></div>
     <div class="w-row svc-infinity"><span class="w-name"><i></i>InfinityFree 主机</span><span class="st-ok">已接通 · 5GB</span></div>
     <div class="w-row svc-x10"><span class="w-name"><i></i>x10hosting 主机</span><span class="st-ok">已接通 · 500MB</span></div>
   </div>
@@ -456,7 +456,7 @@
     <div class="hero-stats">
       <div class="hstat">
         <div class="h-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
-        <b><span class="ok">7</span><small> / 8</small></b><span>路算力已接通可用</span>
+        <b><span class="ok">8</span><small> / 8</small></b><span>路算力已接通可用</span>
       </div>
       <div class="hstat">
         <div class="h-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></div>
@@ -468,7 +468,7 @@
       </div>
       <div class="hstat amber">
         <div class="h-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></div>
-        <b class="wait">1</b><span>路等待中 · Kaggle 新账号</span>
+        <b class="wait">1</b><span>路抢占中 · Altare 服务器</span>
       </div>
     </div>
   </header>
@@ -501,7 +501,7 @@
     </div>
     <div class="route svc-colab">
       <span class="r-ic"><svg class="ic" aria-hidden="true"><use href="#i-gpu"/></svg></span>
-      <div class="r-main"><div class="ask">跑训练、跑 GPU 计算</div><p class="why">已经拿到 Tesla T4；Kaggle 那边等账号过等待期再启用。</p></div>
+      <div class="r-main"><div class="ask">跑训练、跑 GPU 计算</div><p class="why">Colab 已拿到 Tesla T4；Kaggle 手机验证后也已跑上 T4 ×2。</p></div>
       <span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Colab</span>
     </div>
     <div class="route svc-altare">
@@ -515,7 +515,7 @@
     <span class="s-ic"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span>
     <h2>九路算力明细</h2>
   </div>
-  <p class="sub">状态与数字来自 12 月 22–23 日的实际连接测试，不是宣传页参数。除 Altare 单独抢占外，其余八路 7 路已接通；Altare 是第 7 路，单独抢占中，不计入接通数，InfinityFree 是第 8 路、x10hosting 是第 9 路，均已接通。</p>
+  <p class="sub">状态与数字来自 12 月 22–23 日的实际连接测试，不是宣传页参数。除 Altare 单独抢占外，其余八路已全部接通（8/8）；Altare 是第 7 路，单独抢占中，不计入接通数，InfinityFree 是第 8 路、x10hosting 是第 9 路，均已接通。</p>
   <div class="filters" role="group" aria-label="按类型筛选">
     <button class="chip" data-filter="all" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>全部</button>
     <button class="chip" data-filter="model" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>大模型</button>
@@ -610,23 +610,23 @@
     <article class="card wide svc-kaggle" data-kind="gpu">
       <div class="card-head">
         <span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span>
-        <div class="titles"><h3>Kaggle</h3><div class="kind">免费 GPU · 账号 Qulihui · 第 3 版已推送（配置 T4 ×2）</div></div>
-        <span class="pill wait"><i></i>等手机验证</span>
+        <div class="titles"><h3>Kaggle</h3><div class="kind">免费 GPU · 账号 Qulihui · 第 4 版已真跑 T4 ×2</div></div>
+        <span class="pill ok"><i></i>已接通</span>
       </div>
-      <p class="desc">2026 年 12 月 23 日 10:02 第 3 版推送成功，状态 complete，“账号太新”的拒绝已经消失；但连续第三次跑在 CPU 上，没拿到 T4。最可能的原因仍是手机验证未完成——去 kaggle.com/settings 确认手机验证，验证好后再重推。不要另开账号。</p>
+      <p class="desc">手机验证已完成。2026 年 12 月 23 日下午第 4 版（v4）推送成功，这次真正跑到了 GPU：Tesla T4 ×2，每张 15360 MiB，cuda available True。</p>
       <div class="specs">
-        <div class="spec"><b class="mono">complete</b><span>第 3 版状态 · 12 月 23 日 10:02</span></div>
-        <div class="spec"><b class="mono">torch 2.11.0+cpu</b><span>实际运行环境 · CPU</span></div>
-        <div class="spec"><b>cuda 不可用</b><span>0 个设备 · 没拿到 T4</span></div>
-        <div class="spec"><b class="mono">0 / 30h</b><span>GPU 额度已用</span></div>
-        <div class="spec"><b>12 月 26 日</b><span>额度刷新</span></div>
-        <div class="spec"><b class="mono">T4 ×2</b><span>模板配置的显卡</span></div>
+        <div class="spec"><b class="mono">complete</b><span>第 4 版状态 · 12 月 23 日下午</span></div>
+        <div class="spec"><b>Tesla T4 ×2</b><span>显卡 · 每张 15360 MiB</span></div>
+        <div class="spec"><b class="mono">torch 2.11.0+cu130</b><span>实际运行环境 · GPU</span></div>
+        <div class="spec"><b class="mono">cuda True</b><span>cuda available · 2 个设备</span></div>
+        <div class="spec"><b class="mono">0.31s</b><span>4096×4096 矩阵乘法 ×5</span></div>
+        <div class="spec"><b class="mono">20s / 30h</b><span>GPU 额度已用 · 12 月 26 日刷新</span></div>
       </div>
       <div class="bar-row">
-        <div class="bar-label"><span>GPU 额度使用</span><span class="mono">0%</span></div>
-        <div class="bar"><i style="width:0%"></i></div>
+        <div class="bar-label"><span>GPU 额度使用</span><span class="mono">20 秒 / 30 小时 · 约 0.02%</span></div>
+        <div class="bar"><i style="width:0.02%"></i></div>
       </div>
-      <p class="note"><strong>下一步：</strong>在 kaggle.com/settings 确认手机验证，验证完成后再重推；不要另开账号。适合一次性 GPU 任务，不适合长期挂服务器，等待期间先用 Colab 顶上。</p>
+      <p class="note"><strong>现状：</strong>手机验证已解锁 GPU，额度已开始使用（20 秒 / 30 小时），本周 12 月 26 日刷新。适合一次性 GPU 任务，不适合长期挂服务器。</p>
       <div class="pathrow"><code>~/workspace/kaggle/gpu-task/</code><button class="copy" data-copy="~/workspace/kaggle/gpu-task/"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制路径</button></div>
     </article>
 
@@ -636,14 +636,14 @@
         <div class="titles"><h3>Altare</h3><div class="kind">免费服务器 · Always Free · 账号 Lihui3366</div></div>
         <span class="pill wait"><i></i>抢占中 · 等待容量</span>
       </div>
-      <p class="desc">第 7 路算力，单独抢占中，不计入上面的 7/8 接通数。账号已注册（2645772551@qq.com），12 月 22 日邮箱验证和手机验证都已完成，托管访问已解锁；不用绑卡、不会过期、闲置不休眠。2026 年 12 月 23 日 07:51 用户决定降低配置抢服务器（原来是 4GB / 125% / 15GB），新配置更容易塞进节点，仍在免费档内。</p>
+      <p class="desc">第 7 路算力，单独抢占中，不计入上面的 8/8 接通数。账号已注册（2645772551@qq.com），12 月 22 日邮箱验证和手机验证都已完成，托管访问已解锁；不用绑卡、不会过期、闲置不休眠。2026 年 12 月 23 日 07:51 用户决定降低配置抢服务器（原来是 4GB / 125% / 15GB），新配置更容易塞进节点，仍在免费档内。</p>
       <div class="specs">
         <div class="spec"><b class="mono">2GB</b><span>内存</span></div>
         <div class="spec"><b class="mono">100% CPU</b><span>1 共享核</span></div>
         <div class="spec"><b class="mono">10GB</b><span>磁盘</span></div>
         <div class="spec"><b class="mono">1 应用 · 1 端口</b><span>免费名额</span></div>
       </div>
-      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 23 日 14:06（CST）</strong></span><span><strong>已重试：31 次</strong></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 23 日 15:05（CST）</strong></span><span><strong>已重试：33 次</strong></span></div></div>
       <p class="note"><strong>现状：</strong>用户今早亲自在浏览器填了密码并试过，新加坡仍无节点，阿姆斯特丹 nl-ams05 两次点创建都报面板错误“无法确认应用是否已创建”，去应用列表核实均未创建；Discord 已关联（150 bolts 奖励）；云端浏览器的密码自动填充仍时好时坏，表单重置后密码框又会变空；仍每 30 分钟自动重试，抢到后更新状态与 SSH 地址。本次重试仍被创建页 Step 1 的 root 密码自动填充失败挡住（Password 与 Confirm 字段为空，Continue 禁用），未尝试任何地区。</p>
       <div class="pathrow"><code>console.altare.gg/apps/new</code><button class="copy" data-copy="console.altare.gg/apps/new"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制地址</button></div>
     </article>
@@ -740,13 +740,13 @@
   <div class="dash-grid">
     <article class="dcard">
       <div class="dcard-head"><h4>Altare 抢服务器</h4><span class="pill wait"><i></i>抢占中</span></div>
-      <p>最后检查 2026 年 12 月 23 日 14:06（CST），已重试 31 次，仍未抢到可用节点。</p>
+      <p>最后检查 2026 年 12 月 23 日 15:05（CST），已重试 33 次，仍未抢到可用节点。</p>
       <p class="next"><strong>下一步：</strong>仍需你在浏览器填 root 密码，之后继续按地区重试。</p>
     </article>
     <article class="dcard">
-      <div class="dcard-head"><h4>Kaggle GPU</h4><span class="pill wait"><i></i>等手机验证</span></div>
-      <p>内核已能推送运行，但还没真正跑上 GPU；等完成手机验证解锁。</p>
-      <p class="next"><strong>下一步：</strong>今天 10:02 自动再推一次。</p>
+      <div class="dcard-head"><h4>Kaggle GPU</h4><span class="pill ok"><i></i>已接通</span></div>
+      <p>手机验证已完成，12 月 23 日下午 v4 真正跑上 Tesla T4 ×2（每张 15360 MiB，cuda True），4096×4096 矩阵乘法 ×5 用了 0.31 秒。</p>
+      <p class="next"><strong>额度：</strong>已用 20 秒 / 30 小时，12 月 26 日刷新；适合一次性 GPU 任务。</p>
     </article>
     <article class="dcard">
       <div class="dcard-head"><h4>谷歌模型已可用</h4><span class="pill ok"><i></i>已可用</span></div>
