@@ -220,6 +220,12 @@
   .copy{display:inline-flex;align-items:center;gap:5px;flex:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#e8eff4;border-radius:8px;padding:5px 12px;font-size:13px;min-height:36px}
   .copy svg{width:14px;height:14px}
   .copy:active{background:rgba(255,255,255,.15)}
+  .site-link{display:flex}
+  .site-link a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 2px;
+    color:var(--svc,var(--accent));font-size:14px;font-weight:600;text-decoration:none}
+  .site-link a svg{width:16px;height:16px}
+  .site-link a:hover{text-decoration:underline;text-underline-offset:3px}
+  .site-link a:focus-visible{outline:2px solid var(--svc,var(--accent));outline-offset:2px;border-radius:6px}
 
   /* ---------- timeline ---------- */
   .timeline{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 20px}
@@ -614,6 +620,7 @@
         <div class="spec"><b>答对</b><span>与 Gemini 同题对比</span></div>
       </div>
       <p class="note"><strong>定位：</strong>默认的快问快答通道。免费模型链里排第一，速度也确实最快。</p>
+      <div class="site-link"><a href="https://groq.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card svc-gemini" data-kind="model">
@@ -629,6 +636,7 @@
         <div class="spec"><b class="mono">503</b><span>免费档偶发报错</span></div>
       </div>
       <p class="note"><strong>注意：</strong>gemini-3.8-flash 当天两次返回 503，所以默认不用它。遇到 503 重试一次通常就好。</p>
+      <div class="site-link"><a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card svc-workers" data-kind="model">
@@ -645,6 +653,7 @@
         <div class="spec"><b>不用绑卡</b><span>免费档</span></div>
       </div>
       <p class="note"><strong>注意：</strong>只适合简单问题——同一道推理题它答错过（答 16，正确答案 11），复杂问题不要走这路。模型 <span class="mono">@cf/meta/llama-3.1-8b-instruct</span>。</p>
+      <div class="site-link"><a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card svc-inferaft" data-kind="model">
@@ -662,6 +671,7 @@
       <div class="pathrow"><code>Base URL：https://inferaft.com/v1</code><button class="copy" data-copy="https://inferaft.com/v1"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
       <div class="pathrow"><code>模型（可填入）：deepseek-v4.1-flash</code><button class="copy" data-copy="deepseek-v4.1-flash"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
       <p class="note"><strong>API Key：已存入 Muse 安全库</strong>，不在本页公开显示。</p>
+      <div class="site-link"><a href="https://inferaft.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card svc-malibu" data-kind="model">
@@ -679,6 +689,7 @@
       <div class="pathrow"><code>Base URL：https://api.malibu.tech/v1</code><button class="copy" data-copy="https://api.malibu.tech/v1"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
       <div class="pathrow"><code>模型（可填入）：glm-5.3-flash-uncensored</code><button class="copy" data-copy="glm-5.3-flash-uncensored"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
       <p class="note"><strong>API Key：已存入 Muse 安全库</strong>，不在本页公开显示。<strong>注意：</strong>免费池为 Apple Silicon 池模型，DeepSeek 模型目前 403 不可用。</p>
+      <div class="site-link"><a href="https://malibu.tech" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card svc-edgeone" data-kind="model">
@@ -696,6 +707,7 @@
       <div class="pathrow"><code>Base URL：https://ai-gateway.edgeone.link/v1</code><button class="copy" data-copy="https://ai-gateway.edgeone.link/v1"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
       <div class="pathrow"><code>模型（可填入）：@makers/deepseek-v4-flash</code><button class="copy" data-copy="@makers/deepseek-v4-flash"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
       <p class="note"><strong>API Key：已存入 Muse 安全库</strong>，不在本页公开显示。<strong>注意：</strong>该网关 GET /v1/models 返回 404，不提供模型列表，须手动添加模型名；另可填 <span class="mono">@makers/hy4-flash</span>、<span class="mono">@makers/minimax-m2.7</span>、<span class="mono">@makers/kimi-k2.6</span>。</p>
+      <div class="site-link"><a href="https://edgeone.ai" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card svc-tavily" data-kind="search">
@@ -715,6 +727,7 @@
         <div class="bar"><i style="width:100%"></i></div>
       </div>
       <p class="note"><strong>省额度习惯：</strong>优先用基础深度搜索，够用又便宜。</p>
+      <div class="site-link"><a href="https://tavily.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card svc-colab" data-kind="gpu">
@@ -732,6 +745,7 @@
       </div>
       <p class="note"><strong>使用须知：</strong>免费档不保证每次都分到 GPU；单次会话最长约 12 小时，闲置约 90 分钟会自动断开，跑完记得下载结果。第一次跑只分到 CPU，把运行时切成 GPU 后就好了。</p>
       <div class="pathrow"><code>~/workspace/colab/gpu-test.ipynb</code><button class="copy" data-copy="~/workspace/colab/gpu-test.ipynb"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制路径</button></div>
+      <div class="site-link"><a href="https://colab.research.google.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card wide svc-kaggle" data-kind="gpu">
@@ -755,6 +769,7 @@
       </div>
       <p class="note"><strong>现状：</strong>手机验证已解锁 GPU，额度已开始使用（20 秒 / 30 小时），本周 12 月 26 日刷新。适合一次性 GPU 任务，不适合长期挂服务器。</p>
       <div class="pathrow"><code>~/workspace/kaggle/gpu-task/</code><button class="copy" data-copy="~/workspace/kaggle/gpu-task/"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制路径</button></div>
+      <div class="site-link"><a href="https://www.kaggle.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card wide svc-altare" data-kind="server">
@@ -770,9 +785,10 @@
         <div class="spec"><b class="mono">10GB</b><span>磁盘</span></div>
         <div class="spec"><b class="mono">1 应用 · 1 端口</b><span>免费名额</span></div>
       </div>
-      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 24 日 21:36（CST）</strong></span><span><strong>已重试：93 次</strong></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 24 日 22:06（CST）</strong></span><span><strong>已重试：94 次</strong></span></div></div>
       <p class="note"><strong>现状：</strong>用户今早亲自在浏览器填了密码并试过，新加坡仍无节点，阿姆斯特丹 nl-ams05 两次点创建都报面板错误“无法确认应用是否已创建”，去应用列表核实均未创建；Discord 已关联（150 bolts 奖励）；云端浏览器的密码自动填充仍时好时坏，表单重置后密码框又会变空；仍每 30 分钟自动重试，抢到后更新状态与 SSH 地址。本次重试仍被创建页 Step 1 的 root 密码自动填充失败挡住（Password 与 Confirm 字段为空，Continue 禁用），未尝试任何地区。</p>
       <div class="pathrow"><code>console.altare.gg/apps/new</code><button class="copy" data-copy="console.altare.gg/apps/new"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制地址</button></div>
+      <div class="site-link"><a href="https://altare.gg" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card wide svc-infinity" data-kind="server">
@@ -793,6 +809,7 @@
       </div>
       <p class="note"><strong>限制：</strong>每天 5 万次访问上限，长期不活跃会暂停。</p>
       <div class="pathrow"><code>computing-center.great-site.net</code><button class="copy" data-copy="computing-center.great-site.net"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制域名</button></div>
+      <div class="site-link"><a href="https://infinityfree.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card wide svc-x10" data-kind="server">
@@ -813,6 +830,7 @@
       </div>
       <p class="note"><strong>SSL：</strong>免费 SSL 尚未启用，HTTPS 目前会报证书错误，需在控制面板内开启免费 SSL。<strong>限制：</strong>每 30 天至少登录一次后台，否则会被暂停、21 天后删除；注册后 5 天内要做出建站进展；仅限非商业用途。</p>
       <div class="pathrow"><code>computing-center.x10.mx</code><button class="copy" data-copy="computing-center.x10.mx"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制域名</button></div>
+      <div class="site-link"><a href="https://x10hosting.com" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
     </article>
 
     <article class="card wide svc-route" data-kind="model">
@@ -870,7 +888,7 @@
   <div class="dash-grid">
     <article class="dcard">
       <div class="dcard-head"><h4>Altare 抢服务器</h4><span class="pill wait"><i></i>抢占中</span></div>
-      <p>最后检查 2026 年 12 月 24 日 21:36（CST），已重试 93 次，仍未抢到可用节点。</p>
+      <p>最后检查 2026 年 12 月 24 日 22:06（CST），已重试 94 次，仍未抢到可用节点。</p>
       <p class="next"><strong>下一步：</strong>仍需你在浏览器填 root 密码，之后继续按地区重试。</p>
     </article>
     <article class="dcard">
