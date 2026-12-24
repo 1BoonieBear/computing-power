@@ -871,6 +871,38 @@
     .theme-toggle,.card::after{transition:none}
     .theme-toggle:hover{transform:none}
   }
+
+  /* ---------- token quota & reset times ---------- */
+  .quota-list{
+    background:color-mix(in srgb,var(--panel) 72%,transparent);
+    -webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:6px 20px;overflow:hidden;
+  }
+  .quota-row{
+    display:grid;grid-template-columns:168px minmax(0,1.15fr) minmax(0,1fr);
+    gap:6px 18px;align-items:center;padding:14px 0;
+    border-bottom:1px solid var(--line);transition:background-color .24s var(--ease);
+  }
+  .quota-row:last-child{border-bottom:none}
+  .quota-head{padding:10px 0 8px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .quota-head .q-when{text-align:right}
+  .q-name{display:flex;align-items:center;gap:9px;min-width:0;font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+  .q-name i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--svc,var(--accent));
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--svc,var(--accent)) 18%,transparent)}
+  .q-bal{min-width:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .q-when{min-width:0;font-size:14px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  @media (hover:hover) and (pointer:fine){
+    .quota-row:not(.quota-head):hover{background-color:color-mix(in srgb,var(--accent) 4%,transparent)}
+  }
+  @media(max-width:640px){
+    .quota-list{padding:4px 16px}
+    .quota-head{display:none}
+    .quota-row{grid-template-columns:minmax(0,1fr);gap:2px;padding:13px 0}
+    .q-bal{padding-left:18px}
+    .q-when{padding-left:18px;text-align:left;font-size:13.5px}
+  }
+  @media (prefers-reduced-motion: reduce){.quota-row{transition:none}}
 </style>
 </head>
 <body>
@@ -1214,7 +1246,7 @@
         <div class="spec"><b class="mono">10GB</b><span>磁盘</span></div>
         <div class="spec"><b class="mono">1 应用 · 1 端口</b><span>免费名额</span></div>
       </div>
-      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 24 日 23:06（CST）</strong></span><span><strong>已重试：96 次</strong></span></div></div>
+      <div class="bar-row"><div class="bar-label"><span><strong>最后检查：2026 年 12 月 24 日 23:36（CST）</strong></span><span><strong>已重试：97 次</strong></span></div></div>
       <p class="note"><strong>现状：</strong>用户今早亲自在浏览器填了密码并试过，新加坡仍无节点，阿姆斯特丹 nl-ams05 两次点创建都报面板错误“无法确认应用是否已创建”，去应用列表核实均未创建；Discord 已关联（150 bolts 奖励）；云端浏览器的密码自动填充仍时好时坏，表单重置后密码框又会变空；仍每 30 分钟自动重试，抢到后更新状态与 SSH 地址。本次重试仍被创建页 Step 1 的 root 密码自动填充失败挡住（Password 与 Confirm 字段为空，Continue 禁用），未尝试任何地区。</p>
       <div class="pathrow"><code>console.altare.gg/apps/new</code><button class="copy" data-copy="console.altare.gg/apps/new"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制地址</button></div>
       <div class="site-link"><a href="https://altare.gg" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>项目官网</a></div>
@@ -1279,6 +1311,27 @@
   </div>
 
   <div class="sec-head">
+    <span class="s-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
+    <h2>Token 余额与使用时间</h2>
+  </div>
+  <p class="sub">各家免费计划的剩余额度与有效期，Kaggle 是 12 月 24 日 23:36 实时查的，其余是计划额度、非实时余额；额度每天都在变，以各家控制台为准。</p>
+  <div class="quota-list">
+    <div class="quota-row quota-head" aria-hidden="true"><span>服务</span><span>剩余额度</span><span class="q-when">有效期 / 重置时间</span></div>
+    <div class="quota-row svc-groq"><span class="q-name"><i></i>Groq</span><span class="q-bal">100 次请求/天 · 20 万 tokens/天</span><span class="q-when">每天重置（12 月刚从 1000 次/天下调）</span></div>
+    <div class="quota-row svc-gemini"><span class="q-name"><i></i>Gemini</span><span class="q-bal">免费层额度，按项目计</span><span class="q-when">午夜重置（太平洋时间）</span></div>
+    <div class="quota-row svc-workers"><span class="q-name"><i></i>Workers AI</span><span class="q-bal">10,000 Neurons/天</span><span class="q-when">每天重置</span></div>
+    <div class="quota-row svc-inferaft"><span class="q-name"><i></i>Inferaft</span><span class="q-bal">500 万 tokens/天</span><span class="q-when">每天 00:00 UTC 重置 · 免费至 2027-03-30</span></div>
+    <div class="quota-row svc-malibu"><span class="q-name"><i></i>Malibu</span><span class="q-bal">100 万 tokens/天</span><span class="q-when">每天 00:00 UTC 重置</span></div>
+    <div class="quota-row svc-edgeone"><span class="q-name"><i></i>EdgeOne Makers</span><span class="q-bal">50 万 tokens（新账号一次性）</span><span class="q-when">未注明过期与是否续期</span></div>
+    <div class="quota-row svc-tavily"><span class="q-name"><i></i>Tavily</span><span class="q-bal">剩余约 990+ credits（共 1000/月）</span><span class="q-when">每月 1 日重置</span></div>
+    <div class="quota-row svc-colab"><span class="q-name"><i></i>Colab</span><span class="q-bal">T4 会话最长 12 小时</span><span class="q-when">空闲 90 分钟断开（无 token 额度）</span></div>
+    <div class="quota-row svc-kaggle"><span class="q-name"><i></i>Kaggle</span><span class="q-bal">已用 20 秒 / 30 小时每周，剩余约 30 小时</span><span class="q-when">2026-12-26 刷新 · 实时查询</span></div>
+    <div class="quota-row svc-altare"><span class="q-name"><i></i>Altare</span><span class="q-bal">150 bolts</span><span class="q-when">免费套餐无到期 · 服务器抢占中</span></div>
+    <div class="quota-row svc-infinity"><span class="q-name"><i></i>InfinityFree</span><span class="q-bal">5GB 磁盘 · 5 万次访问/天</span><span class="q-when">30 天无访问会暂停（无 token 额度）</span></div>
+    <div class="quota-row svc-x10"><span class="q-name"><i></i>x10hosting</span><span class="q-bal">500MB 磁盘</span><span class="q-when">每 30 天至少登录一次保号</span></div>
+  </div>
+
+  <div class="sec-head">
     <span class="s-ic"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg></span>
     <h2>开通记录</h2>
   </div>
@@ -1317,7 +1370,7 @@
   <div class="dash-grid">
     <article class="dcard">
       <div class="dcard-head"><h4>Altare 抢服务器</h4><span class="pill wait"><i></i>抢占中</span></div>
-      <p>最后检查 2026 年 12 月 24 日 23:06（CST），已重试 96 次，仍未抢到可用节点。</p>
+      <p>最后检查 2026 年 12 月 24 日 23:36（CST），已重试 97 次，仍未抢到可用节点。</p>
       <p class="next"><strong>下一步：</strong>仍需你在浏览器填 root 密码，之后继续按地区重试。</p>
     </article>
     <article class="dcard">
@@ -1612,7 +1665,7 @@
     /* ---------- scroll reveal: fade + rise, staggered, once ---------- */
     try {
       var targets = document.querySelectorAll(
-        ".hstat,.route,.card,.tl,.dstat,.dcard,.svc-item,.panel-list,.routes,.timeline"
+        ".hstat,.route,.card,.tl,.dstat,.dcard,.svc-item,.panel-list,.routes,.timeline,.quota-list"
       );
       if (reduced || !("IntersectionObserver" in window)) {
         /* leave everything fully visible */
