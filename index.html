@@ -153,26 +153,41 @@ footer{margin-top:20px;color:var(--sub);font-size:12.5px;line-height:1.7;padding
 html[data-hatch-view="widget"] .sheet,html[data-hatch-view="widget"] .toast{display:none}
 html[data-hatch-view="widget"] body{background:transparent;padding:0}
 html[data-hatch-view="widget"] .widget{display:flex;flex-direction:column;height:100vh;height:100dvh;
-  padding:16px 24px 12px;color:var(--ink)}
-.w-label{font-size:11px;line-height:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:700}
-.w-big{font-size:30px;line-height:34px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+  padding:16px 24px 14px;color:var(--ink);overflow:hidden}
+.widget>*{flex:none}
+.w-label{font-size:11px;line-height:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:700;white-space:nowrap}
+.w-big{font-size:30px;line-height:34px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .w-big small{font-size:16px;color:var(--sub)}
 .w-big .g{color:var(--green)}
-.w-sub{font-size:14px;line-height:20px;color:var(--sub);margin-top:2px}
+.w-sub{display:flex;flex-wrap:wrap;gap:0 8px;font-size:14px;line-height:20px;color:var(--sub);margin-top:2px}
+.w-sub>span{white-space:nowrap}
+.w-pool-post{display:none}
 .w-bar{height:6px;border-radius:3px;background:var(--track);margin-top:10px;overflow:hidden}
 .w-bar i{display:block;height:100%;width:83.3%;background:var(--green)}
-.w-rows{margin-top:12px;display:grid;gap:7px}
-.w-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:20px}
-.w-row span{color:var(--sub)} .w-row b{font-weight:600;font-variant-numeric:tabular-nums}
+.w-rows{display:grid;gap:7px}
+.w-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;line-height:20px}
+.w-row span{color:var(--sub);white-space:nowrap}
+.w-row b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .w-warn{color:var(--amber);font-weight:600}
+/* small / watch: headline only, bar pinned to the bottom edge */
 html[data-hatch-size="small"] .w-rows,html[data-hatch-size="watch"] .w-rows,
 html[data-hatch-size="watch_round"] .w-rows{display:none}
+html[data-hatch-size="small"] .w-bar{margin-top:auto}
+html[data-hatch-size="small"] .w-pool-pre,html[data-hatch-size="watch"] .w-pool-pre,
+html[data-hatch-size="watch_round"] .w-pool-pre{display:none}
+html[data-hatch-size="small"] .w-pool-post,html[data-hatch-size="watch"] .w-pool-post,
+html[data-hatch-size="watch_round"] .w-pool-post{display:inline}
+/* medium: two core rows, tightened so nothing is squeezed out */
+html[data-hatch-size="medium"] .w-bar{margin-top:8px}
+html[data-hatch-size="medium"] .w-rows{margin-top:auto;padding-top:7px;gap:4px}
+html[data-hatch-size="medium"] .w-row{font-size:13px;line-height:18px}
 html[data-hatch-size="medium"] .w-row:nth-child(n+3){display:none}
-html[data-hatch-size="medium"] .w-rows{margin-top:8px}
+/* large: six rows anchored to the bottom, slack goes above them */
 html[data-hatch-size="large"] .w-big{font-size:48px;line-height:52px}
+html[data-hatch-size="large"] .w-rows{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);gap:9px}
 html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
   background:#000;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
-html[data-hatch-size="watch"] .w-sub,html[data-hatch-size="watch_round"] .w-sub{color:#aab4c0}
+html[data-hatch-size="watch"] .w-sub,html[data-hatch-size="watch_round"] .w-sub{color:#aab4c0;justify-content:center}
 html[data-hatch-size="watch"] .w-bar,html[data-hatch-size="watch_round"] .w-bar{width:100%}
 </style>
 </head>
@@ -181,12 +196,13 @@ html[data-hatch-size="watch"] .w-bar,html[data-hatch-size="watch_round"] .w-bar{
 <section class="widget" aria-label="算力中心小组件">
   <div class="w-label">算力中心 · 额度</div>
   <div class="w-big"><span class="g">10</span><small> / 12 可用</small></div>
-  <div class="w-sub">每日 token 池约 620 万 · <span class="w-warn">2 条告警</span></div>
+  <div class="w-sub"><span><span class="w-pool-pre">每日 token 池约 </span>620 万<span class="w-pool-post">/天</span></span><span class="w-warn">2 条告警</span></div>
   <div class="w-bar"><i></i></div>
   <div class="w-rows">
     <div class="w-row"><span>Inferaft</span><b>500 万/天 · 429 待重测</b></div>
     <div class="w-row"><span>Malibu</span><b>100 万/天</b></div>
     <div class="w-row"><span>Groq</span><b>100 次/天</b></div>
+    <div class="w-row"><span>EdgeOne</span><b>50 万一次性</b></div>
     <div class="w-row"><span>Kaggle</span><b>约 30 小时/周</b></div>
     <div class="w-row"><span>Altare</span><b class="w-warn">服务器抢占中</b></div>
   </div>
@@ -219,7 +235,7 @@ html[data-hatch-size="watch"] .w-bar,html[data-hatch-size="watch_round"] .w-bar{
       </div>
     </div>
     <div class="sum-bar" role="img" aria-label="12 条线路中 10 条可用"><i></i></div>
-    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中</b>，已重试 130 次（12 月 25 日 16:07）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
+    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中 · 等待容量</b>，已重试 132 次（12 月 25 日 17:06）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
   </section>
 
   <div class="controls">
@@ -340,11 +356,11 @@ var DATA=[
   reset:{type:"none",text:"空闲 90 分钟自动断开"},use:"Tesla T4 · 15GB 已验卡",
   url:"https://colab.research.google.com",base:"~/workspace/colab/gpu-test.ipynb",model:"Tesla T4",
   extra:"免费档不保证每次分到 GPU；跑完记得下载结果。"},
- {tag:"服务器",cat:"host",name:"Altare",status:"warn",pill:"抢占中",
+ {tag:"服务器",cat:"host",name:"Altare",status:"warn",pill:"抢占中 · 等待容量",
   m:["常开服务器 · 账户余额","150 bolts"],bar:40,warnBar:true,
-  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 130 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
+  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 132 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
   url:"https://altare.gg",base:"console.altare.gg/apps/new",model:"—",
-  extra:"最后检查 12 月 25 日 16:07：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
+  extra:"最后检查 12 月 25 日 17:06：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
  {tag:"托管",cat:"host",name:"InfinityFree",status:"ok",pill:"正常",
   m:["挂网站 · 磁盘 / 每日访问","5GB · 5 万次"],bar:80,
   reset:{type:"none",text:"30 天无访问会暂停"},use:"本页已部署在此，HTTPS 正常",
