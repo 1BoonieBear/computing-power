@@ -182,9 +182,15 @@ html[data-hatch-size="medium"] .w-bar{margin-top:8px}
 html[data-hatch-size="medium"] .w-rows{margin-top:auto;padding-top:7px;gap:4px}
 html[data-hatch-size="medium"] .w-row{font-size:13px;line-height:18px}
 html[data-hatch-size="medium"] .w-row:nth-child(n+3){display:none}
-/* large: six rows anchored to the bottom, slack goes above them */
+/* large: row block stretches over all remaining height, rows evenly spread,
+   so a taller-than-square host box never leaves a blank lower half */
 html[data-hatch-size="large"] .w-big{font-size:48px;line-height:52px}
-html[data-hatch-size="large"] .w-rows{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);gap:9px}
+html[data-hatch-size="large"] .w-rows{flex:1 1 auto;min-height:0;margin-top:14px;
+  padding-top:6px;border-top:1px solid var(--line);gap:6px;align-content:space-evenly}
+.w-row b{color:var(--ink)}
+.w-row b.w-warn{color:var(--amber)}
+/* short large box: drop the two extra rows rather than squeeze */
+@media(max-height:350px){html[data-hatch-size="large"] .w-extra{display:none}}
 html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
   background:#000;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
 html[data-hatch-size="watch"] .w-sub,html[data-hatch-size="watch_round"] .w-sub{color:#aab4c0;justify-content:center}
@@ -203,6 +209,8 @@ html[data-hatch-size="watch"] .w-bar,html[data-hatch-size="watch_round"] .w-bar{
     <div class="w-row"><span>Malibu</span><b>100 万/天</b></div>
     <div class="w-row"><span>Groq</span><b>100 次/天</b></div>
     <div class="w-row"><span>EdgeOne</span><b>50 万一次性</b></div>
+    <div class="w-row w-extra"><span>Gemini</span><b>复杂问题 · 免费层</b></div>
+    <div class="w-row w-extra"><span>Tavily</span><b>约 990 credits/月</b></div>
     <div class="w-row"><span>Kaggle</span><b>约 30 小时/周</b></div>
     <div class="w-row"><span>Altare</span><b class="w-warn">服务器抢占中</b></div>
   </div>
