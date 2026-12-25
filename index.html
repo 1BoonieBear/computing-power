@@ -31,11 +31,15 @@
   --line:#e3e8ee; --blue:#1f6fe0; --blue-soft:#e3eefc; --green:#1e8a4c; --green-soft:#e2f2e7;
   --red:#c0392b; --amber:#a86a12; --amber-soft:#fbf0d9; --track:#dbe7f5; --seg:#e6eaef;
   --shadow:0 1px 2px rgba(20,30,45,.05),0 8px 24px rgba(20,30,45,.05);
+  --glass:rgba(255,255,255,.62); --glass-sheen:rgba(255,255,255,.78);
+  --glass-border:rgba(255,255,255,.72); --glass-inner:rgba(255,255,255,.6);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0d1117;--sheet:#12181f;--card:#1a212b;--ink:#eef2f7;--sub:#97a3b2;--line:#28313d;
   --blue:#4a9bf5;--blue-soft:#1b2f4a;--green:#3fb96f;--green-soft:#173325;--red:#f0736a;
-  --amber:#e0a83e;--amber-soft:#3a2f16;--track:#26344a;--seg:#232c38;--shadow:none;}
+  --amber:#e0a83e;--amber-soft:#3a2f16;--track:#26344a;--seg:#232c38;--shadow:none;
+  --glass:rgba(23,29,37,.64); --glass-sheen:rgba(255,255,255,.17);
+  --glass-border:rgba(255,255,255,.24); --glass-inner:rgba(255,255,255,.13);}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -153,7 +157,14 @@ footer{margin-top:20px;color:var(--sub);font-size:12.5px;line-height:1.7;padding
 html[data-hatch-view="widget"] .sheet,html[data-hatch-view="widget"] .toast{display:none}
 html[data-hatch-view="widget"] body{background:transparent;padding:0}
 html[data-hatch-view="widget"] .widget{display:flex;flex-direction:column;height:100vh;height:100dvh;
-  padding:16px 24px 14px;color:var(--ink);overflow:hidden}
+  /* padding trimmed by the 1px glass border so the text sits exactly where it did */
+  padding:15px 23px 13px;color:var(--ink);overflow:hidden;
+  background-color:var(--glass);
+  background-image:linear-gradient(180deg,var(--glass-sheen),transparent 42%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
+  border:1px solid var(--glass-border);border-radius:32px;
+  box-shadow:inset 0 1px 0 var(--glass-inner)}
 .widget>*{flex:none}
 .w-label{font-size:11px;line-height:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:700;white-space:nowrap}
 .w-big{font-size:30px;line-height:34px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -192,7 +203,9 @@ html[data-hatch-size="large"] .w-rows{flex:1 1 auto;min-height:0;margin-top:14px
 /* short large box: drop the two extra rows rather than squeeze */
 @media(max-height:350px){html[data-hatch-size="large"] .w-extra{display:none}}
 html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
-  background:#000;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+  background:#000;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;
+  border:0;border-radius:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-hatch-size="watch"] .w-sub,html[data-hatch-size="watch_round"] .w-sub{color:#aab4c0;justify-content:center}
 html[data-hatch-size="watch"] .w-bar,html[data-hatch-size="watch_round"] .w-bar{width:100%}
 </style>
@@ -243,7 +256,7 @@ html[data-hatch-size="watch"] .w-bar,html[data-hatch-size="watch_round"] .w-bar{
       </div>
     </div>
     <div class="sum-bar" role="img" aria-label="12 条线路中 10 条可用"><i></i></div>
-    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中 · 等待容量</b>，已重试 132 次（12 月 25 日 17:06）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
+    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中 · 等待容量</b>，已重试 133 次（12 月 25 日 17:36）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
   </section>
 
   <div class="controls">
@@ -366,9 +379,9 @@ var DATA=[
   extra:"免费档不保证每次分到 GPU；跑完记得下载结果。"},
  {tag:"服务器",cat:"host",name:"Altare",status:"warn",pill:"抢占中 · 等待容量",
   m:["常开服务器 · 账户余额","150 bolts"],bar:40,warnBar:true,
-  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 132 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
+  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 133 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
   url:"https://altare.gg",base:"console.altare.gg/apps/new",model:"—",
-  extra:"最后检查 12 月 25 日 17:06：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
+  extra:"最后检查 12 月 25 日 17:36：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
  {tag:"托管",cat:"host",name:"InfinityFree",status:"ok",pill:"正常",
   m:["挂网站 · 磁盘 / 每日访问","5GB · 5 万次"],bar:80,
   reset:{type:"none",text:"30 天无访问会暂停"},use:"本页已部署在此，HTTPS 正常",
