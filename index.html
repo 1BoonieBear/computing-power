@@ -187,12 +187,16 @@ html[data-hatch-view="widget"] .widget{display:flex;flex-direction:column;height
 .w-bal{margin-left:auto;font-size:14px;line-height:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .w-bal b{font-weight:650}
 .w-unit{font-size:11px;color:var(--sub)}
-.w-time{flex:1 1 100%;min-width:0;font-size:12.5px;line-height:16px;color:var(--sub);margin-top:1px;
+.w-time{flex:1 1 100%;min-width:0;font-size:12.5px;line-height:16px;color:var(--sub);margin-top:2px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .w-row.warn .w-time{color:var(--amber);font-weight:600}
-html[data-hatch-size="large"] .w-rows{flex:1 1 auto;min-height:0;align-content:space-evenly;column-gap:12px}
-html[data-hatch-size="large"] .w-name,html[data-hatch-size="large"] .w-bal{font-size:13.5px;line-height:17px}
-html[data-hatch-size="large"] .w-time{font-size:12px;line-height:15px}
+/* per-route remaining-quota bar under the balance line */
+.w-meter{flex:1 1 100%;height:4px;border-radius:2px;background:var(--track);margin-top:3px;overflow:hidden}
+.w-meter i{display:block;height:100%;border-radius:2px}
+html[data-hatch-size="large"] .w-rows{flex:1 1 auto;min-height:0;align-content:space-evenly;column-gap:12px;row-gap:2px;margin-top:8px}
+html[data-hatch-size="large"] .w-name,html[data-hatch-size="large"] .w-bal{font-size:13.5px;line-height:16px}
+html[data-hatch-size="large"] .w-meter{margin-top:2px}
+html[data-hatch-size="large"] .w-time{font-size:12px;line-height:14px;margin-top:1px}
 html[data-hatch-size="large"] .w-row.warn .w-resetword{display:none}
 /* short large box: drop the least important rows rather than squeeze */
 @media(max-height:350px){html[data-hatch-size="large"] .w-row:nth-child(n+11){display:none}}
@@ -206,26 +210,30 @@ html[data-hatch-size="medium"] .w-side{font-size:12px;line-height:14px;gap:0}
 html[data-hatch-size="medium"] .w-pool-pre{display:none}
 html[data-hatch-size="medium"] .w-pool-post{display:inline}
 html[data-hatch-size="medium"] .w-bar{display:none}
-html[data-hatch-size="medium"] .w-rows{margin-top:7px;row-gap:3px}
+html[data-hatch-size="medium"] .widget{padding-bottom:10px}
+html[data-hatch-size="medium"] .w-rows{margin-top:6px;row-gap:2px}
 html[data-hatch-size="medium"] .w-row:nth-child(n+7){display:none}
-html[data-hatch-size="medium"] .w-name,html[data-hatch-size="medium"] .w-bal{font-size:13px;line-height:16px}
-html[data-hatch-size="medium"] .w-time{font-size:11.5px;line-height:14px;margin-top:0}
+html[data-hatch-size="medium"] .w-name,html[data-hatch-size="medium"] .w-bal{font-size:13px;line-height:15px}
+html[data-hatch-size="medium"] .w-meter{height:3px;margin-top:2px}
+html[data-hatch-size="medium"] .w-time{font-size:11.5px;line-height:13px;margin-top:1px}
 /* small: headline plus the three biggest balances with their reset clock */
+html[data-hatch-size="small"] .widget{padding:12px 23px 10px}
 html[data-hatch-size="small"] .w-head{display:block}
-html[data-hatch-size="small"] .w-big{font-size:26px;line-height:30px}
+html[data-hatch-size="small"] .w-big{font-size:25px;line-height:28px;margin-top:1px}
 html[data-hatch-size="small"] .w-big small{font-size:14px}
 html[data-hatch-size="small"] .w-side{flex-direction:row;align-items:baseline;gap:8px;
-  font-size:12.5px;line-height:16px;text-align:left;margin-top:2px}
+  font-size:12px;line-height:15px;text-align:left;margin-top:1px}
 html[data-hatch-size="small"] .w-pool-pre{display:none}
 html[data-hatch-size="small"] .w-pool-post{display:inline}
-html[data-hatch-size="small"] .w-bar{margin-top:8px}
-html[data-hatch-size="small"] .w-rows{grid-template-columns:1fr;row-gap:2px;margin-top:9px}
+html[data-hatch-size="small"] .w-bar{height:5px;margin-top:6px}
+html[data-hatch-size="small"] .w-rows{grid-template-columns:1fr;row-gap:2px;margin-top:7px}
 html[data-hatch-size="small"] .w-row.warn .w-name::before{display:none}
-html[data-hatch-size="small"] .w-row{display:none;flex-wrap:nowrap;column-gap:4px}
+html[data-hatch-size="small"] .w-row{display:none;flex-wrap:wrap;column-gap:4px}
 html[data-hatch-size="small"] .w-row.w-top{display:flex}
-html[data-hatch-size="small"] .w-name{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:17px}
-html[data-hatch-size="small"] .w-bal{margin-left:0;font-size:11.5px;line-height:17px}
-html[data-hatch-size="small"] .w-time{flex:none;font-size:11.5px;line-height:17px;margin-top:0}
+html[data-hatch-size="small"] .w-name{order:1;flex:1 1 auto;min-width:0;font-size:11.5px;line-height:15px}
+html[data-hatch-size="small"] .w-bal{order:2;margin-left:0;font-size:11.5px;line-height:15px}
+html[data-hatch-size="small"] .w-time{order:3;flex:none;font-size:11.5px;line-height:15px;margin-top:0}
+html[data-hatch-size="small"] .w-meter{order:4;height:3px;margin-top:2px}
 html[data-hatch-size="small"] .w-unit,html[data-hatch-size="small"] .w-count,
 html[data-hatch-size="small"] .w-note,html[data-hatch-size="small"] .w-resetword{display:none}
 /* watch: headline only on black */
@@ -286,7 +294,7 @@ html[data-hatch-size="watch"] .w-rows,html[data-hatch-size="watch_round"] .w-row
       </div>
     </div>
     <div class="sum-bar" role="img" aria-label="12 条线路中 10 条可用"><i></i></div>
-    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中 · 等待容量</b>，已重试 136 次（12 月 25 日 19:06）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
+    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中 · 等待容量</b>，已重试 137 次（12 月 25 日 19:57）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
   </section>
 
   <div class="controls">
@@ -409,9 +417,9 @@ var DATA=[
   extra:"免费档不保证每次分到 GPU；跑完记得下载结果。"},
  {tag:"服务器",cat:"host",name:"Altare",status:"warn",pill:"抢占中 · 等待容量",wb:"150",wu:" bolts",wt:"抢占中 · 每30分钟重试",
   m:["常开服务器 · 账户余额","150 bolts"],bar:40,warnBar:true,
-  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 136 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
+  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 137 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
   url:"https://altare.gg",base:"console.altare.gg/apps/new",model:"—",
-  extra:"最后检查 12 月 25 日 19:06：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
+  extra:"最后检查 12 月 25 日 19:57：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
  {tag:"托管",cat:"host",name:"InfinityFree",status:"ok",pill:"正常",wb:"5GB",wu:"",wt:"30天无访问暂停",
   m:["挂网站 · 磁盘 / 每日访问","5GB · 5 万次"],bar:80,
   reset:{type:"none",text:"30 天无访问会暂停"},use:"本页已部署在此，HTTPS 正常",
@@ -459,12 +467,22 @@ function widgetTimeHTML(d){
 
 var list=document.getElementById("list");
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+/* Remaining-quota fill per route, snapshot basis: Kaggle and Tavily use the
+   measured remainder (20s of 30h/week used; ~990 of 1000 credits left);
+   routes with no live usage figure show a full bar (plan quota intact). */
+var W_FILL={"Kaggle":99.98,"Tavily":99};
+var W_COLOR={"Groq":"#e05a33","Gemini":"#5a6fd6","Workers AI":"#e07b24",
+  "Malibu":"#1f9d8a","EdgeOne Makers":"#2f7fd0","Tavily":"#2e9e5b",
+  "Kaggle":"#1493c4","Colab":"#c98a12","InfinityFree":"#7a5fd0","x10hosting":"#3a6fd8"};
 function renderWidget(){
   document.getElementById("w-rows").innerHTML=DATA.map(function(d,i){
+    var pct=W_FILL[d.name]!=null?W_FILL[d.name]:100;
+    var color=d.status==="warn"?"var(--amber)":(W_COLOR[d.name]||"var(--blue)");
     return '<div class="w-row'+(d.status==="warn"?" warn":"")+(d.wtop?" w-top":"")+'">'
       +'<span class="w-name">'+esc(d.wn||d.name)+'</span>'
       +'<span class="w-bal"><b>'+esc(d.wb)+'</b>'
       +(d.wu?'<span class="w-unit">'+esc(d.wu)+'</span>':"")+'</span>'
+      +'<span class="w-meter" aria-hidden="true"><i style="width:'+pct+'%;background:'+color+'"></i></span>'
       +'<span class="w-time" data-wtime="'+i+'">'+widgetTimeHTML(d)+'</span></div>';
   }).join("");
 }
