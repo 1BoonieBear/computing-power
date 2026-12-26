@@ -31,15 +31,11 @@
   --line:#e3e8ee; --blue:#1f6fe0; --blue-soft:#e3eefc; --green:#1e8a4c; --green-soft:#e2f2e7;
   --red:#c0392b; --amber:#a86a12; --amber-soft:#fbf0d9; --track:#dbe7f5; --seg:#e6eaef;
   --shadow:0 1px 2px rgba(20,30,45,.05),0 8px 24px rgba(20,30,45,.05);
-  --glass:rgba(255,255,255,.62); --glass-sheen:rgba(255,255,255,.78);
-  --glass-border:rgba(255,255,255,.72); --glass-inner:rgba(255,255,255,.6);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0d1117;--sheet:#12181f;--card:#1a212b;--ink:#eef2f7;--sub:#97a3b2;--line:#28313d;
   --blue:#4a9bf5;--blue-soft:#1b2f4a;--green:#3fb96f;--green-soft:#173325;--red:#f0736a;
-  --amber:#e0a83e;--amber-soft:#3a2f16;--track:#26344a;--seg:#232c38;--shadow:none;
-  --glass:rgba(23,29,37,.64); --glass-sheen:rgba(255,255,255,.17);
-  --glass-border:rgba(255,255,255,.24); --glass-inner:rgba(255,255,255,.13);}
+  --amber:#e0a83e;--amber-soft:#3a2f16;--track:#26344a;--seg:#232c38;--shadow:none;}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -157,14 +153,10 @@ footer{margin-top:20px;color:var(--sub);font-size:12.5px;line-height:1.7;padding
 html[data-hatch-view="widget"] .sheet,html[data-hatch-view="widget"] .toast{display:none}
 html[data-hatch-view="widget"] body{background:transparent;padding:0}
 html[data-hatch-view="widget"] .widget{display:flex;flex-direction:column;height:100vh;height:100dvh;
-  /* padding trimmed by the 1px glass border so the text sits exactly where it did */
+  /* padding trimmed by the 1px border so the text sits exactly where it did */
   padding:15px 23px 13px;color:var(--ink);overflow:hidden;
-  background-color:var(--glass);
-  background-image:linear-gradient(180deg,var(--glass-sheen),transparent 42%);
-  -webkit-backdrop-filter:blur(18px) saturate(1.6);
-  backdrop-filter:blur(18px) saturate(1.6);
-  border:1px solid var(--glass-border);border-radius:32px;
-  box-shadow:inset 0 1px 0 var(--glass-inner)}
+  background:var(--card);
+  border:1px solid var(--line);border-radius:32px}
 .widget>*{flex:none}
 .w-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
 .w-label{font-size:11px;line-height:13px;letter-spacing:.08em;color:var(--sub);font-weight:700;white-space:nowrap}
@@ -239,8 +231,7 @@ html[data-hatch-size="small"] .w-note,html[data-hatch-size="small"] .w-resetword
 /* watch: headline only on black */
 html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
   background:#000;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;
-  border:0;border-radius:0;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none}
+  border:0;border-radius:0}
 html[data-hatch-size="watch"] .w-head,html[data-hatch-size="watch_round"] .w-head{display:block;width:100%}
 html[data-hatch-size="watch"] .w-side,html[data-hatch-size="watch_round"] .w-side{
   flex-direction:row;justify-content:center;gap:8px;color:#aab4c0;text-align:center;margin-top:4px}
@@ -294,7 +285,7 @@ html[data-hatch-size="watch"] .w-rows,html[data-hatch-size="watch_round"] .w-row
       </div>
     </div>
     <div class="sum-bar" role="img" aria-label="12 条线路中 10 条可用"><i></i></div>
-    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中 · 等待容量</b>，已重试 137 次（12 月 25 日 19:57）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
+    <p class="alert">两条告警：Inferaft 对话接口仍 <b>429 限流</b>待重测；Altare 服务器<b>抢占中 · 等待容量</b>，已重试 179 次（12 月 26 日 17:06）。其余 10 条已实测接通。额度为各家免费计划上限，以各家控制台为准。</p>
   </section>
 
   <div class="controls">
@@ -407,7 +398,7 @@ var DATA=[
   extra:"Researcher 免费档；优先用基础深度搜索，够用又省额度。"},
  {tag:"GPU",cat:"gpu",name:"Kaggle",status:"ok",pill:"正常",wb:"约30小时",wu:"/周",wt:"12月26日刷新",
   m:["跑训练 · 每周 GPU 剩余约","30 小时"],bar:99.98,
-  reset:{type:"none",text:"额度 12 月 26 日刷新 · 已用 20 秒"},use:"Tesla T4 ×2 已实跑，账号 Qulihui",
+  reset:{type:"none",text:"额度已刷新 · 已用 0 秒 · 下次 2027 年 1 月 2 日刷新"},use:"Tesla T4 ×2 已实跑，账号 Qulihui",
   url:"https://www.kaggle.com",base:"~/workspace/kaggle/gpu-task/",model:"GPU T4 x2",
   extra:"手机验证已解锁 GPU；12 月 23 日 v4 真跑 T4 ×2，矩阵乘法 ×5 用 0.31 秒。适合一次性任务，不适合挂服务器。"},
  {tag:"GPU",cat:"gpu",name:"Colab",status:"ok",pill:"正常",wb:"12小时",wu:"/次",wt:"空闲90分钟断开",
@@ -417,9 +408,9 @@ var DATA=[
   extra:"免费档不保证每次分到 GPU；跑完记得下载结果。"},
  {tag:"服务器",cat:"host",name:"Altare",status:"warn",pill:"抢占中 · 等待容量",wb:"150",wu:" bolts",wt:"抢占中 · 每30分钟重试",
   m:["常开服务器 · 账户余额","150 bolts"],bar:40,warnBar:true,
-  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 137 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
+  reset:{type:"none",text:"每 30 分钟自动重试 · 已重试 179 次"},use:"目标 2GB 内存 · 100% CPU · 10GB，账号 Lihui3366",
   url:"https://altare.gg",base:"console.altare.gg/apps/new",model:"—",
-  extra:"最后检查 12 月 25 日 19:57：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
+  extra:"最后检查 12 月 26 日 17:06：仍被创建页 Step 1 的 root 密码自动填充失败挡住，未尝试地区。需在浏览器填一次 root 密码；抢到后在这里显示 SSH 地址。"},
  {tag:"托管",cat:"host",name:"InfinityFree",status:"ok",pill:"正常",wb:"5GB",wu:"",wt:"30天无访问暂停",
   m:["挂网站 · 磁盘 / 每日访问","5GB · 5 万次"],bar:80,
   reset:{type:"none",text:"30 天无访问会暂停"},use:"本页已部署在此，HTTPS 正常",
